@@ -78,7 +78,7 @@ PROJECTS:
    - Stack: Python, PyTorch, HuggingFace Transformers, SLURM, ConceptNet 5.7
 
 6. Graph Pipeline on NYC Taxi Data (Fall 2026)
-   - Streamed 1,530 trips through Kafka, Kafka Connect and Neo4j on minikube, passing 60/60 tests and a clean-cluster rebuild
+   - Streamed 1,530 trips through Kafka, Kafka Connect and Neo4j on minikube, passing both course testers (60/60 Docker phase, 100/100 Kafka phase); Neo4j stores 1,460 relationships because identical trips merge
    - Stack: Docker, Kafka, Kubernetes, Neo4j
 
 7. Autonomous Driving in India: Traffic Dataset & Object Detection (Spring 2024)

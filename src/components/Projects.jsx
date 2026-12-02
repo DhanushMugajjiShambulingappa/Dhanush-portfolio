@@ -74,8 +74,8 @@ function Projects() {
       tags: ['Docker', 'Kafka', 'Kubernetes', 'Neo4j', 'GDS'],
       summary: 'Streamed NYC taxi trips through Kafka and Kafka Connect into Neo4j on a minikube cluster.',
       details: [
-        'Streamed 1,530 taxi trips through Kafka, Kafka Connect and Neo4j on minikube (2 CPU, 4 GB), passing 60/60 automated tests and a clean-cluster rebuild.',
-        'Ran PageRank and BFS on a Dockerized Neo4j and Graph Data Science image.',
+        'Streamed 1,530 taxi trips through Kafka, Kafka Connect and Neo4j on minikube (2 CPU, 4 GB), passing both course testers (60/60 for the Docker phase, 100/100 for the Kafka phase).',
+        'Ran PageRank and BFS on a Dockerized Neo4j and Graph Data Science image (42 locations, 1,530 trips); the Kafka pipeline stores 1,460 relationships because identical trips merge.',
       ],
     },
     {
