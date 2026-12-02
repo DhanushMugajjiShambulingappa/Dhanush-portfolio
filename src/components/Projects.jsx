@@ -7,19 +7,79 @@ function Projects() {
   const projects = [
     {
       id: 0,
-      title: 'Knowledge-Augmented VLM for Physical World Reasoning',
-      date: 'Spring 2026',
-      tags: ['PyTorch', 'HuggingFace', 'LoRA', 'Flask', 'ConceptNet', 'SLURM'],
-      summary: 'Fine-tuned PaliGemma-3B with LoRA to answer physical world reasoning questions using a knowledge graph pipeline.',
+      title: 'Fairness Measurement on Adult, German Credit and COMPAS',
+      date: 'Fall 2026',
+      tags: ['Python', 'scikit-learn', 'Bootstrap CIs', 'Fairness Metrics'],
+      summary: 'Separated real fairness gaps from sampling noise by putting 95% confidence intervals on every fairness metric across three benchmark datasets.',
       details: [
-        'Fine-tuned PaliGemma-3B with LoRA using only 0.77% of 2.9B parameters to answer physical world reasoning questions with structured PREDICTION + CONFIDENCE + REASONING output.',
-        'Built an offline ConceptNet knowledge graph pipeline indexing 112,905 physical facts injected into prompts at inference time.',
-        'Developed a full-stack Flask web demo for live KG fact retrieval from images and free-form questions.',
-        'Targeting 15% accuracy improvement over baseline on the PhysBench benchmark.',
+        'Put 95% bootstrap confidence intervals (10 seeds) on every metric: the Adult and COMPAS gaps exceeded the error bars, while German Credit (about 30 test samples) was inconclusive.',
+        'Showed that equalizing selection rates on Adult raises the equal-opportunity gap to 0.330 (from -0.065) at a 2.1-point accuracy cost, by comparing 4 mitigation methods on logistic regression and random forest.',
       ],
     },
     {
       id: 1,
+      title: 'Fraud Detection with Graph Features',
+      date: 'Spring 2026',
+      tags: ['Python', 'Neo4j', 'XGBoost', 'GraphSAGE', 'scikit-learn'],
+      summary: 'Raised logistic regression fraud recall from 0.866 to 0.974 on 594,643 bank transactions (1.2% fraud) using graph features from Neo4j.',
+      details: [
+        'Engineered Neo4j graph features (PageRank, betweenness, community, merchant fraud rate) and built hybrid models, lifting logistic regression recall from 0.866 to 0.974 and F1 from 0.906 to 0.971.',
+        'Avoided label leakage by computing merchant fraud rate from training rows only; learned 32-dimension GraphSAGE embeddings matched the hand-built features (PR-AUC 0.9997 vs 1.0).',
+        'Found a 337-transaction ring that was 99.7% fraud with unsupervised K-Means and no labels (cluster purity 0.9916).',
+        'Group project (CSE 573). Code lives in the team repository.',
+      ],
+      links: [{ label: 'GitHub', url: 'https://github.com/DhanushMugajjiShambulingappa/fraud-detection-using-graph-databases' }],
+    },
+    {
+      id: 2,
+      title: 'Hybrid Verification of XBRL Financial Filings',
+      date: 'Fall 2026',
+      tags: ['Python', 'XBRL', 'Qwen2.5-7B', 'scikit-learn'],
+      summary: 'Let code do the arithmetic and the LLM do the reading: a deterministic XBRL checker recovered 50.4% of SEC filing cases versus 1.3% for an LLM alone.',
+      details: [
+        'Built a deterministic XBRL parser and rule-based calculation checks that recovered both the reported and expected values for 117 of 232 SEC filings (50.4%), versus 3 (1.3%) for Qwen2.5-7B alone.',
+        'Raised accuracy on 115 held-out filings from 53.9% to 56.5% by tuning check selection, and showed that 98 of the 105 remaining failures come from fact extraction (mostly truncated filings), not arithmetic.',
+        'Team of 5 for CSE 572 (Data Mining), evaluated on the FinReason Cup Task 3 data.',
+      ],
+      links: [{ label: 'Results explorer', url: 'https://dhanushmugajjishambulingappa.github.io/finmr-results-page/' }],
+    },
+    {
+      id: 3,
+      title: 'Fake News Detection with BERT',
+      date: 'Fall 2025',
+      tags: ['TensorFlow', 'HuggingFace', 'BERT', 'LIME'],
+      summary: 'Fine-tuned BERT-base to reach 93.5% accuracy and 0.94 F1 on 72,134 WELFake and 44,000+ ISOT articles, with LIME explanations.',
+      details: [
+        'Fine-tuned BERT-base with a custom classification head and added LIME explanations for individual predictions.',
+        'Balanced errors (317 false positives, 268 false negatives) with stratified splits, early stopping and a source-credibility score.',
+      ],
+    },
+    {
+      id: 4,
+      title: 'Knowledge-Augmented VLM for Physical World Reasoning',
+      date: 'Spring 2026',
+      tags: ['PaliGemma-3B', 'PyTorch', 'ConceptNet', 'Flask', 'SLURM'],
+      summary: 'Raised ScienceQA physics accuracy from 28.1% to 31.4% by injecting retrieved ConceptNet facts and physics rules into PaliGemma-3B prompts.',
+      details: [
+        'Raised accuracy from 28.1% to 31.4% (34 to 38 of 121 questions) by adding retrieved ConceptNet facts (112,905-fact offline index, MiniLM ranking) and physics rules; random facts dropped it to 24.8%, so the gain comes from relevant facts.',
+        'Chose retrieval over fine-tuning after a LoRA run collapsed to 2.35% accuracy by memorizing the output template.',
+        'Shipped a Flask demo that compares baseline and knowledge-augmented answers side by side and shows which facts drove each answer.',
+      ],
+      links: [{ label: 'GitHub', url: 'https://github.com/DhanushMugajjiShambulingappa/Inducing_Physical_Reasoning_to_VLMs' }],
+    },
+    {
+      id: 5,
+      title: 'Graph Pipeline on NYC Taxi Data',
+      date: 'Fall 2026',
+      tags: ['Docker', 'Kafka', 'Kubernetes', 'Neo4j', 'GDS'],
+      summary: 'Streamed NYC taxi trips through Kafka and Kafka Connect into Neo4j on a minikube cluster.',
+      details: [
+        'Streamed 1,530 taxi trips through Kafka, Kafka Connect and Neo4j on minikube (2 CPU, 4 GB), passing 60/60 automated tests and a clean-cluster rebuild.',
+        'Ran PageRank and BFS on a Dockerized Neo4j and Graph Data Science image.',
+      ],
+    },
+    {
+      id: 6,
       title: 'Autonomous Driving in India: Traffic Dataset & Object Detection',
       date: 'Spring 2024',
       tags: ['YOLOv5', 'PyTorch', 'OpenCV', 'Python', 'FP16'],
@@ -84,6 +144,16 @@ function Projects() {
                   </span>
                 ))}
               </div>
+
+              {project.links && (
+                <div style={{ display: 'flex', gap: '1rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
+                  {project.links.map(l => (
+                    <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} style={{ fontSize: '12px', color: 'var(--gold)', letterSpacing: '1px', textTransform: 'uppercase', textDecoration: 'none', borderBottom: '1px solid rgba(212,175,55,0.4)' }}>
+                      {l.label} ↗
+                    </a>
+                  ))}
+                </div>
+              )}
 
               <div style={{ fontSize: '12px', color: 'var(--gold)', letterSpacing: '1px', textTransform: 'uppercase', opacity: 0.7 }}>
                 {expanded === project.id ? '▲ Show Less' : '▼ Show More'}

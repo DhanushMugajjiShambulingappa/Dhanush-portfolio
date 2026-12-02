@@ -35,11 +35,11 @@ EDUCATION:
 
 SKILLS:
 - Languages: C, C++, HTML, CSS, Python, Java
-- Machine Learning: Classification, Fine-Tuning VLMs/LLMs, LoRA, Predictive Modelling, Regression, CNN, Knowledge Graphs
+- Machine Learning: Classification, BERT fine-tuning, Retrieval-Augmented Prompting, Fairness Evaluation, Bootstrap Confidence Intervals, Predictive Modelling, Regression, CNN, Knowledge Graphs, GraphSAGE
 - Computer Vision: OpenCV, YOLOv5, Object Detection, Image Annotation, FP16 Inference, Dataset Management
 - Data Science: Data Cleaning, Data Preprocessing, Data Visualization, Data Collection, Big Data Analytics, PowerBI
 - Frameworks & Libraries: PyTorch, TensorFlow, Pandas, NumPy, HuggingFace Transformers, Flask, ConceptNet
-- Development & Deployment: Docker, Git, GitHub, CI/CD Pipelines, AWS, Google Cloud, Android Studio, VS Code, SLURM (HPC), Jupyter Notebook
+- Development & Deployment: Docker, Kubernetes, Kafka, Git, GitHub, AWS, Google Cloud, Android Studio, VS Code, SLURM (HPC), Jupyter Notebook
 - Databases: SQL, NoSQL (MongoDB)
 
 EXPERIENCE:
@@ -49,14 +49,39 @@ EXPERIENCE:
 - Implemented role-based access control (RBAC)
 
 PROJECTS:
-1. Knowledge-Augmented VLM for Physical World Reasoning (Spring 2026)
-   - Fine-tuned PaliGemma-3B with LoRA (only 0.77% of 2.9B parameters)
-   - Built offline ConceptNet knowledge graph pipeline indexing 112,905 physical facts
-   - Developed full-stack Flask web demo
-   - Targeting 15% accuracy improvement on PhysBench benchmark
+1. Fairness Measurement on Adult, German Credit and COMPAS (Fall 2026)
+   - Put 95% bootstrap confidence intervals (10 seeds) on every fairness metric to separate real gaps from sampling noise
+   - Adult and COMPAS gaps exceeded the error bars; German Credit (about 30 test samples) was inconclusive
+   - Equalizing selection rates on Adult raised the equal-opportunity gap to 0.330 (from -0.065) at a 2.1-point accuracy cost across 4 mitigation methods
+   - Stack: Python, scikit-learn
+
+2. Fraud Detection with Graph Features (Spring 2026, group project)
+   - 594,643 bank transactions at 1.2% fraud; Neo4j graph features (PageRank, betweenness, community, merchant fraud rate)
+   - Logistic regression recall rose from 0.866 to 0.974 and F1 from 0.906 to 0.971
+   - Merchant fraud rate computed from training rows only to avoid label leakage; GraphSAGE embeddings matched hand-built features (PR-AUC 0.9997 vs 1.0)
+   - Stack: Python, Neo4j, XGBoost, GraphSAGE
+
+3. Hybrid Verification of XBRL Financial Filings (Fall 2026, team of 5)
+   - Deterministic XBRL parser and rule-based calculation checks recovered both values for 117 of 232 SEC filings (50.4%) versus 3 (1.3%) for Qwen2.5-7B alone
+   - On 115 held-out filings accuracy rose from 53.9% to 56.5%; 98 of the 105 remaining failures come from fact extraction, mostly truncated filings
+   - Stack: Python, Qwen2.5-7B
+
+4. Fake News Detection with BERT (Fall 2025)
+   - Fine-tuned BERT-base with a custom classification head: 93.5% accuracy and 0.94 F1 on 72,134 WELFake and 44,000+ ISOT articles
+   - LIME explanations for individual predictions
+   - Stack: TensorFlow, HuggingFace
+
+5. Knowledge-Augmented VLM for Physical World Reasoning (Spring 2026)
+   - Raised ScienceQA physics accuracy from 28.1% to 31.4% (34 to 38 of 121) by injecting retrieved ConceptNet facts (112,905-fact index) and physics rules into PaliGemma-3B prompts; random facts dropped it to 24.8%
+   - A LoRA fine-tuning attempt collapsed to 2.35% accuracy, so he chose retrieval over fine-tuning
+   - Built a Flask demo that shows which facts drove each answer
    - Stack: Python, PyTorch, HuggingFace Transformers, SLURM, ConceptNet 5.7
 
-2. Autonomous Driving in India: Traffic Dataset & Object Detection (Spring 2024)
+6. Graph Pipeline on NYC Taxi Data (Fall 2026)
+   - Streamed 1,530 trips through Kafka, Kafka Connect and Neo4j on minikube, passing 60/60 tests and a clean-cluster rebuild
+   - Stack: Docker, Kafka, Kubernetes, Neo4j
+
+7. Autonomous Driving in India: Traffic Dataset & Object Detection (Spring 2024)
    - Built ~85GB annotated Indian traffic dataset from dashcam footage
    - 5,000+ images across 8 object classes
    - Fine-tuned YOLOv5s at 640px resolution over 250 training epochs
